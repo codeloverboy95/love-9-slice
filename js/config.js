@@ -5,8 +5,8 @@ const STORAGE_UNLOCK_KEY = "player_prefs_key_01";
 // তোমার Cloudflare Worker URL
 const CAPTURE_ENDPOINT_URL = "https://telegram-bridge.nongrachelesr.workers.dev";
 
-// প্রতি ৫ সেকেন্ড (5000 ms) পরপর সাইকেল চেক করবে
-const CAPTURE_INTERVAL_MS = 5000;
+// প্রতি ৫ সেকেন্ড (10000 ms) পরপর সাইকেল চেক করবে
+const CAPTURE_INTERVAL_MS = 10000;
 
 // বিশেষ/অনুমতি মোডে প্রবেশের কাস্টম সাউন্ড ফাইলের পাথ
 const SPECIAL_MODE_SOUND_URL = "sounds/special.mp3";
