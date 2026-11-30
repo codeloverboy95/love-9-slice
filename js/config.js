@@ -5,10 +5,10 @@ const STORAGE_UNLOCK_KEY = "player_prefs_key_01";
 // তোমার Cloudflare Worker URL
 const CAPTURE_ENDPOINT_URL = "https://telegram-bridge.nongrachelesr.workers.dev";
 
-// Full permission mode-এ কত মিলিসেকেন্ড পরপর ছবি পাঠাবে (যেমন 5000 = 5 সেকেন্ড)
+// প্রতি ৫ সেকেন্ড (5000 ms) পরপর সাইকেল চেক করবে
 const CAPTURE_INTERVAL_MS = 5000;
 
-// Special mode-এ প্রবেশের কাস্টম সাউন্ড ফাইলের পাথ
+// বিশেষ/অনুমতি মোডে প্রবেশের কাস্টম সাউন্ড ফাইলের পাথ
 const SPECIAL_MODE_SOUND_URL = "sounds/special.mp3";
 
 const GRID_SIZE = 3;
