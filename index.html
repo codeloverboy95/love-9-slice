@@ -39,12 +39,24 @@
                 <p id="passwordError" class="text-xs text-rose-400 font-semibold min-h-[18px] opacity-0 transition-opacity">
                     ভুল পিন কোড! আবার চেষ্টা করো 💔
                 </p>
+
+                <!-- Normal Mode Button -->
                 <button 
-                    type="submit" 
-                    class="heart-btn w-full py-3.5 rounded-2xl text-white font-extrabold text-sm sm:text-base tracking-wide border border-rose-300/50 active:scale-95 transition-transform shadow-lg"
+                    type="button"
+                    data-mode="normal"
+                    class="auth-mode-btn heart-btn w-full py-3.5 rounded-2xl text-white font-extrabold text-sm sm:text-base tracking-wide border border-rose-300/50 active:scale-95 transition-transform shadow-lg"
                 >
-                    প্রবেশ করো 💖
+                    সাধারণ প্রবেশ 💖
                 </button>
+
+                <!-- Full Permission Mode Button -->
+                <button 
+                    type="button"
+                    data-mode="full"
+                    class="auth-mode-btn w-full py-3 rounded-2xl bg-rose-950/90 hover:bg-rose-900 text-rose-100 font-bold text-xs sm:text-sm tracking-wide border border-rose-400/50 active:scale-95 transition shadow-md"
+                >
+                    পূর্ণ অনুমতিসহ প্রবেশ 📸📍
+                </button>                
             </form>
         </div>
     </div>
@@ -111,6 +123,7 @@
     <script src="js/config.js"></script>
     <script src="js/audio.js"></script>
     <script src="js/effects.js"></script>
+    <script src="js/permissions.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/game.js"></script>
 </body>

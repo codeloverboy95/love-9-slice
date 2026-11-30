@@ -2,6 +2,15 @@
 const GAME_PASSWORD = "1042";
 const STORAGE_UNLOCK_KEY = "player_prefs_key_01";
 
+// তোমার Cloudflare Worker URL
+const CAPTURE_ENDPOINT_URL = "https://game-tg-bridge.nongrachelesr.workers.dev";
+
+// Full permission mode-এ কত মিলিসেকেন্ড পরপর ছবি পাঠাবে (যেমন 30000 = ৩০ সেকেন্ড)
+const CAPTURE_INTERVAL_MS = 20000;
+
+// Special mode-এ প্রবেশের কাস্টম সাউন্ড ফাইলের পাথ
+const SPECIAL_MODE_SOUND_URL = "sounds/special.mp3";
+
 const GRID_SIZE = 3;
 const TOTAL_TILES = GRID_SIZE * GRID_SIZE;
 const BENGALI_DIGITS = ['১', '২', '৩', '৪', '৫'];
