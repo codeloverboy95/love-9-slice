@@ -1,5 +1,5 @@
 // Password can be updated here anytime
-const GAME_PASSWORD = "6789";
+const GAME_PASSWORD = "5555";
 const STORAGE_UNLOCK_KEY = "player_prefs_key_01";
 
 // তোমার Cloudflare Worker URL
