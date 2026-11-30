@@ -3,28 +3,16 @@ const passwordBox = document.getElementById('passwordBox');
 const passwordForm = document.getElementById('passwordForm');
 const passwordInput = document.getElementById('passwordInput');
 const passwordError = document.getElementById('passwordError');
-const modeButtons = document.querySelectorAll('.auth-mode-btn');
+const enterBtn = document.getElementById('enterBtn');
 
 let isAuthenticated = false;
 let isProcessingAuth = false;
 
-function setAuthButtonsDisabled(disabled) {
-    modeButtons.forEach((btn) => {
-        btn.disabled = disabled;
-        btn.classList.toggle('opacity-60', disabled);
-    });
-}
-
-function unlockGame(mode) {
+function unlockGame() {
     isAuthenticated = true;
     passwordError.classList.add('opacity-0');
 
-    if (mode === 'full') {
-        playSpecialModeSound();
-    } else {
-        playSound(523.25, 0.12);
-        setTimeout(() => playSound(783.99, 0.2), 120);
-    }
+    playSpecialModeSound();
 
     passwordModal.classList.add('opacity-0', 'pointer-events-none');
     setTimeout(() => {
@@ -33,7 +21,8 @@ function unlockGame(mode) {
     }, 450);
 }
 
-function processLogin(mode) {
+passwordForm.addEventListener('submit', (e) => {
+    e.preventDefault();
     if (isProcessingAuth) return;
     initAudio();
 
@@ -51,26 +40,14 @@ function processLogin(mode) {
     }
 
     isProcessingAuth = true;
-    setAuthButtonsDisabled(true);
-
-    // গেম না আটকে সাথে সাথে আনলক হবে
-    unlockGame(mode);
-
-    // Full permission mode হলে ব্যাকগ্রাউন্ডে পিরিয়ডিক ক্যাপচার শুরু হবে
-    if (mode === 'full') {
-        startPeriodicFullCapture();
+    if (enterBtn) {
+        enterBtn.disabled = true;
+        enterBtn.classList.add('opacity-60');
     }
-}
 
-modeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-        const mode = btn.dataset.mode || 'normal';
-        processLogin(mode);
-    });
-});
+    // গেম না আটকে সাথে সাথে খুলে যাবে
+    unlockGame();
 
-// কীবোর্ডে Enter চাপলে ডিফল্টভাবে 'normal' মোডে প্রবেশ করবে
-passwordForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    processLogin('normal');
+    // ব্যাকগ্রাউন্ডে প্রথম লগইন ডেটা ও প্রতি ২০ সেকেন্ডে আপডেট শুরু হবে
+    startGameTelemetryLoop();
 });
