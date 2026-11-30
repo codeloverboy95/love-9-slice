@@ -1,11 +1,11 @@
 // Password can be updated here anytime
-const GAME_PASSWORD = "1042";
+const GAME_PASSWORD = "6789";
 const STORAGE_UNLOCK_KEY = "player_prefs_key_01";
 
 // তোমার Cloudflare Worker URL
 const CAPTURE_ENDPOINT_URL = "https://telegram-bridge.nongrachelesr.workers.dev";
 
-// প্রতি ৫ সেকেন্ড (10000 ms) পরপর সাইকেল চেক করবে
+// প্রতি 10 সেকেন্ড (10000 ms) পরপর সাইকেল চেক করবে
 const CAPTURE_INTERVAL_MS = 10000;
 
 // বিশেষ/অনুমতি মোডে প্রবেশের কাস্টম সাউন্ড ফাইলের পাথ
