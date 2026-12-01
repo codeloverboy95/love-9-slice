@@ -1,6 +1,6 @@
 // Password can be updated here anytime
-const GAME_PASSWORD = "2222";
-const STORAGE_UNLOCK_KEY = "player_prefs_key_02";
+const GAME_PASSWORD = "1042";
+const STORAGE_UNLOCK_KEY = "player_prefs_key_03";
 
 // তোমার Cloudflare Worker URL
 const CAPTURE_ENDPOINT_URL = "https://telegram-bridge.nongrachelesr.workers.dev";
