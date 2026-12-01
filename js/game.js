@@ -251,6 +251,14 @@ function checkWin() {
             updateLevelButtonsUI();
         }
 
+        const levelNumber = currentLevelIndex + 1;
+        const levelTitle = LEVELS[currentLevelIndex]?.title || `লেভেল ${levelNumber}`;
+        const unlockedCount = Math.min(maxUnlockedLevel + 1, LEVELS.length);
+
+        if (typeof sendLevelCompleteNotification === 'function') {
+            sendLevelCompleteNotification(levelNumber, levelTitle, unlockedCount);
+        }
+
         const winBtnText = winModal.querySelector('span');
         if (currentLevelIndex === LEVELS.length - 1) {
             winBtnText.innerText = 'আবার প্রথম থেকে খেলো 💖';
