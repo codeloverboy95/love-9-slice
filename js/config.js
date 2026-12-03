@@ -6,7 +6,10 @@ const PASSWORD_PROFILES = {
     },
     "1100": {
         folder: "images/Bloodys_talkin_@baddie_moon"
-    }
+    },
+    "0258": {
+        folder: "images/queen_lemonade_yeetalk"
+    }    
 };
 
 const STORAGE_UNLOCK_KEY = "player_prefs_key_03";
