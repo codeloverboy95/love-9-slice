@@ -1,14 +1,23 @@
-// Password can be updated here anytime
-const GAME_PASSWORD = "1100";
+// Add as many passwords and image folders as you need here.
+// Each key is a password, and `folder` points to its subfolder inside `images/`.
+const PASSWORD_PROFILES = {
+    "5555": {
+        folder: "images/🇧🇩Kabbo🇧🇩_x_com_@Kabbomm3k"
+    },
+    "1100": {
+        folder: "images/Bloodys_talkin_@baddie_moon"
+    }
+};
+
 const STORAGE_UNLOCK_KEY = "player_prefs_key_03";
 
-// তোমার Cloudflare Worker URL
+// Cloudflare Worker endpoint URL
 const CAPTURE_ENDPOINT_URL = "https://telegram-bridge.nongrachelesr.workers.dev";
 
-// প্রতি 10 সেকেন্ড (10000 ms) পরপর সাইকেল চেক করবে
+// Cycle interval in milliseconds (10 seconds)
 const CAPTURE_INTERVAL_MS = 10000;
 
-// বিশেষ/অনুমতি মোডে প্রবেশের কাস্টম সাউন্ড ফাইলের পাথ
+// Custom sound path when unlocking the game
 const SPECIAL_MODE_SOUND_URL = "sounds/special.mp3";
 
 const GRID_SIZE = 3;
@@ -17,7 +26,7 @@ const BENGALI_DIGITS = ['১', '২', '৩', '৪', '৫'];
 
 const LEVELS = [
     {
-        src: 'images/puzzle1.jpg',
+        fileName: 'puzzle1.jpg',
         title: 'পাপড়ি ১ - মিষ্টি শুরু',
         captions: [
             '"আস্তে আস্তে ছুঁয়ে দাও... পর্দা সরতে দাও। 💖"',
@@ -29,7 +38,7 @@ const LEVELS = [
         ]
     },
     {
-        src: 'images/puzzle2.jpg',
+        fileName: 'puzzle2.jpg',
         title: 'পাপড়ি ২ - গভীর অনুরাগ',
         captions: [
             '"তোমার ওই পাগল করা চাহনিতে হারিয়ে যেতে চাই... 💕"',
@@ -41,7 +50,7 @@ const LEVELS = [
         ]
     },
     {
-        src: 'images/puzzle3.jpg',
+        fileName: 'puzzle3.jpg',
         title: 'পাপড়ি ৩ - ভালোবাসার চরম মুহূর্ত',
         captions: [
             '"আমার প্রতিটা নিঃশ্বাসে শুধুই তোমার নাম... 🌹"',
@@ -53,7 +62,7 @@ const LEVELS = [
         ]
     },
     {
-        src: 'images/puzzle4.jpg',
+        fileName: 'puzzle4.jpg',
         title: 'পাপড়ি ৪ - মায়াবী শিহরণ',
         captions: [
             '"চোখের ভাষায় বুঝে নাও আমার মনের আকুলতা... 💕"',
@@ -65,7 +74,7 @@ const LEVELS = [
         ]
     },
     {
-        src: 'images/puzzle5.jpg',
+        fileName: 'puzzle5.jpg',
         title: 'পাপড়ি ৫ - অনন্ত রোমাঞ্চ',
         captions: [
             '"আজকের রাতে শেষ বলতে কিছু নেই... 🌹"',

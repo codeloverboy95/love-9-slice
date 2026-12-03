@@ -6,8 +6,27 @@ let tileState = [];
 let selectedTileIndex = null;
 let isWon = false;
 let currentLevelIndex = 0;
-let maxUnlockedLevel = parseInt(localStorage.getItem(STORAGE_UNLOCK_KEY), 10) || 0;
+let maxUnlockedLevel = 0;
 let loadedImageCanvas = null;
+
+function getUnlockStorageKey(passwordKey) {
+    return passwordKey ? `${STORAGE_UNLOCK_KEY}_${passwordKey}` : STORAGE_UNLOCK_KEY;
+}
+
+function setActivePasswordProgress(passwordKey) {
+    const storageKey = getUnlockStorageKey(passwordKey);
+    maxUnlockedLevel = parseInt(localStorage.getItem(storageKey), 10) || 0;
+    currentLevelIndex = 0;
+    updateLevelButtonsUI();
+}
+
+function getLevelImageSrc(levelIndex) {
+    const levelData = LEVELS[levelIndex];
+    const profile = activePasswordKey && PASSWORD_PROFILES ? PASSWORD_PROFILES[activePasswordKey] : null;
+    const baseFolder = (profile && profile.folder ? profile.folder : "images").replace(/\/+$/, "");
+    const fileName = levelData && levelData.fileName ? levelData.fileName : `puzzle${levelIndex + 1}.jpg`;
+    return encodeURI(`${baseFolder}/${fileName}`);
+}
 
 function updateLevelButtonsUI() {
     const buttons = document.querySelectorAll('.level-btn');
@@ -64,7 +83,7 @@ function loadLevel(index) {
 
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.src = LEVELS[currentLevelIndex].src;
+    img.src = getLevelImageSrc(currentLevelIndex);
 
     img.onload = () => {
         prepareImageCanvas(img);
@@ -247,7 +266,7 @@ function checkWin() {
 
         if (currentLevelIndex + 1 > maxUnlockedLevel && currentLevelIndex + 1 < LEVELS.length) {
             maxUnlockedLevel = currentLevelIndex + 1;
-            localStorage.setItem(STORAGE_UNLOCK_KEY, maxUnlockedLevel.toString());
+            localStorage.setItem(getUnlockStorageKey(activePasswordKey), maxUnlockedLevel.toString());
             updateLevelButtonsUI();
         }
 
