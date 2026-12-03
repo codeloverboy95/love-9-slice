@@ -9,7 +9,10 @@ const PASSWORD_PROFILES = {
     },
     "0258": {
         folder: "images/queen_lemonade_yeetalk"
-    }    
+    }, 
+    "2222": {
+        folder: "images/MD_Islam_Imo"
+    }     
 };
 
 const STORAGE_UNLOCK_KEY = "player_prefs_key_03";
