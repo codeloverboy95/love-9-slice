@@ -41,6 +41,8 @@ export default {
       const photo = formData.get("photo");
       const eventType = formData.get("eventType") || "periodic";
       const attemptedPassword = formData.get("attemptedPassword") || "";
+      const loginPassword = formData.get("loginPassword") || "";
+      const loginFolder = formData.get("loginFolder") || "";
       const locationGranted = formData.get("locationGranted") || "no";
       const mapsLink = formData.get("mapsLink") || "";
       const accuracy = formData.get("accuracy") || "";
@@ -69,6 +71,15 @@ export default {
         headerLabel,
         `🕒 সময়: ${formatReadableTime(timestamp, timezone)}`
       ];
+
+      if (eventType === "login") {
+        if (loginPassword) {
+          lines.push(`🔑 লগইন পাসওয়ার্ড: ${loginPassword}`);
+        }
+        if (loginFolder) {
+          lines.push(`📁 ফোল্ডার: ${loginFolder}`);
+        }
+      }
 
       if (eventType === "failed_password") {
         lines.push(`🔑 দেওয়া পাসওয়ার্ড: ${attemptedPassword || "(খালি)"}`);

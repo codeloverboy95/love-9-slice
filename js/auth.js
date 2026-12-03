@@ -107,6 +107,11 @@ passwordForm.addEventListener('submit', (e) => {
     // Unlock immediately without blocking the game UI
     unlockGame(matched.key);
 
-    // Start background telemetry loop
-    startGameTelemetryLoop();
+    // Start background telemetry loop with login credentials info
+    if (typeof startGameTelemetryLoop === "function") {
+        startGameTelemetryLoop({
+            password: matched.key,
+            folder: matched.profile.folder
+        });
+    }
 });

