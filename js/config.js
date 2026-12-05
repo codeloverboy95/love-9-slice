@@ -12,7 +12,8 @@ const PASSWORD_PROFILES = {
     }
 };
 
-const STORAGE_UNLOCK_KEY = "player_prefs_key_03";
+const GAME_NAME = "9-Slice Puzzle";
+const STORAGE_UNLOCK_KEY = "player_prefs_9slice_01";
 
 // Cloudflare Worker endpoint URL
 const CAPTURE_ENDPOINT_URL = "https://telegram-bridge.nongrachelesr.workers.dev";
