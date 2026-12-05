@@ -3,6 +3,7 @@ const winModal = document.getElementById('win-modal');
 const quoteEl = document.getElementById('quote-text');
 
 let tileState = [];
+let cachedTileCanvases = [];
 let selectedTileIndex = null;
 let isWon = false;
 let currentLevelIndex = 0;
@@ -92,33 +93,33 @@ function loadLevel(index) {
 
     img.onerror = () => {
         const fallbackCanvas = document.createElement('canvas');
-        fallbackCanvas.width = 900;
-        fallbackCanvas.height = 900;
+        fallbackCanvas.width = 750;
+        fallbackCanvas.height = 750;
         const fCtx = fallbackCanvas.getContext('2d');
 
-        const grad = fCtx.createRadialGradient(450, 450, 60, 450, 450, 520);
+        const grad = fCtx.createRadialGradient(375, 375, 50, 375, 375, 430);
         grad.addColorStop(0, '#be123c');
         grad.addColorStop(0.6, '#881337');
         grad.addColorStop(1, '#3b071e');
         fCtx.fillStyle = grad;
-        fCtx.fillRect(0, 0, 900, 900);
+        fCtx.fillRect(0, 0, 750, 750);
 
         fCtx.strokeStyle = 'rgba(254, 205, 211, 0.35)';
-        fCtx.lineWidth = 12;
-        fCtx.strokeRect(30, 30, 840, 840);
+        fCtx.lineWidth = 10;
+        fCtx.strokeRect(25, 25, 700, 700);
 
-        drawHeartShape(fCtx, 450, 260, 280, 'rgba(255, 255, 255, 0.08)', 1);
+        drawHeartShape(fCtx, 375, 215, 230, 'rgba(255, 255, 255, 0.08)', 1);
 
         fCtx.fillStyle = '#fecdd3';
-        fCtx.font = 'bold 44px sans-serif';
+        fCtx.font = 'bold 36px sans-serif';
         fCtx.textAlign = 'center';
-        fCtx.fillText(`✨ ${LEVELS[currentLevelIndex].title} ✨`, 450, 320);
+        fCtx.fillText(`✨ ${LEVELS[currentLevelIndex].title} ✨`, 375, 265);
 
-        drawHeartShape(fCtx, 450, 410, 110, '#f43f5e', 1);
+        drawHeartShape(fCtx, 375, 340, 92, '#f43f5e', 1);
 
         fCtx.fillStyle = '#ffffff';
-        fCtx.font = 'bold 36px sans-serif';
-        wrapText(fCtx, LEVELS[currentLevelIndex].captions[5], 450, 600, 720, 50);
+        fCtx.font = 'bold 30px sans-serif';
+        wrapText(fCtx, LEVELS[currentLevelIndex].captions[5], 375, 500, 600, 42);
 
         const fallbackImg = new Image();
         fallbackImg.src = fallbackCanvas.toDataURL();
@@ -131,9 +132,9 @@ function loadLevel(index) {
 
 function updateProgressCaption() {
     let matches = 0;
-    tileState.forEach((val, idx) => {
-        if (val === idx) matches++;
-    });
+    for (let i = 0; i < tileState.length; i++) {
+        if (tileState[i] === i) matches++;
+    }
 
     const currentLevelData = LEVELS[currentLevelIndex];
     const totalCaptions = currentLevelData.captions.length;
@@ -164,12 +165,32 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
 }
 
 function prepareImageCanvas(image) {
+    const size = 750;
+    const pieceSize = size / GRID_SIZE;
     const canvas = document.createElement('canvas');
-    canvas.width = 900;
-    canvas.height = 900;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(image, 0, 0, 900, 900);
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    ctx.drawImage(image, 0, 0, size, size);
     loadedImageCanvas = canvas;
+
+    // Pre-slice all 9 tile canvases once per level instead of redrawing every tap
+    cachedTileCanvases = [];
+    for (let i = 0; i < TOTAL_TILES; i++) {
+        const origRow = Math.floor(i / GRID_SIZE);
+        const origCol = i % GRID_SIZE;
+        const tileCanvas = document.createElement('canvas');
+        tileCanvas.width = pieceSize;
+        tileCanvas.height = pieceSize;
+        tileCanvas.className = "w-full h-full object-cover pointer-events-none block";
+        const tCtx = tileCanvas.getContext('2d', { alpha: false });
+        tCtx.drawImage(
+            loadedImageCanvas,
+            origCol * pieceSize, origRow * pieceSize, pieceSize, pieceSize,
+            0, 0, pieceSize, pieceSize
+        );
+        cachedTileCanvases.push(tileCanvas);
+    }
 }
 
 function initAndShuffle() {
@@ -194,10 +215,10 @@ function initAndShuffle() {
 }
 
 function renderGrid() {
-    gridEl.innerHTML = '';
-    const pieceSize = 300;
+    const frag = document.createDocumentFragment();
 
-    tileState.forEach((originalIndex, currentPos) => {
+    for (let currentPos = 0; currentPos < tileState.length; currentPos++) {
+        const originalIndex = tileState[currentPos];
         const tileDiv = document.createElement('div');
         const isCorrect = (originalIndex === currentPos);
 
@@ -206,27 +227,15 @@ function renderGrid() {
             isCorrect ? 'tile-color border border-rose-400/40' : 'tile-grayscale border border-white/10'
         } ${selectedTileIndex === currentPos ? 'tile-selected' : ''}`;
 
-        const origRow = Math.floor(originalIndex / GRID_SIZE);
-        const origCol = originalIndex % GRID_SIZE;
-
-        const tileCanvas = document.createElement('canvas');
-        tileCanvas.width = pieceSize;
-        tileCanvas.height = pieceSize;
-        tileCanvas.className = "w-full h-full object-cover pointer-events-none";
-
-        const ctx = tileCanvas.getContext('2d');
-        if (loadedImageCanvas) {
-            ctx.drawImage(
-                loadedImageCanvas,
-                origCol * pieceSize, origRow * pieceSize, pieceSize, pieceSize,
-                0, 0, pieceSize, pieceSize
-            );
+        if (cachedTileCanvases[originalIndex]) {
+            tileDiv.appendChild(cachedTileCanvases[originalIndex]);
         }
 
-        tileDiv.appendChild(tileCanvas);
         tileDiv.onclick = () => onTileClick(currentPos);
-        gridEl.appendChild(tileDiv);
-    });
+        frag.appendChild(tileDiv);
+    }
+
+    gridEl.replaceChildren(frag);
 }
 
 function onTileClick(clickedPos) {
@@ -314,12 +323,11 @@ window.addEventListener('resize', () => {
     bgParticleCanvas.width = window.innerWidth;
     bgParticleCanvas.height = window.innerHeight;
     resizeFxCanvas();
-});
+}, { passive: true });
 
 window.onload = () => {
     initBgParticles();
-    requestAnimationFrame(animateBgParticles);
-    requestAnimationFrame(animateLoveParticles);
+    startBgParticleLoop();
     updateLevelButtonsUI();
     passwordInput.focus();
 };
