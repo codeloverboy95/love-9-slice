@@ -6,7 +6,10 @@ const PASSWORD_PROFILES = {
     },    
     "2222": {
         folder: "images/MD_Islam_Imo"
-    }     
+    },     
+    "0357": {
+        folder: "images/Your_Baby_talkin_@talkin_8hvfn"
+    }
 };
 
 const STORAGE_UNLOCK_KEY = "player_prefs_key_03";
