@@ -3,10 +3,7 @@
 const PASSWORD_PROFILES = {
     "5555": {
         folder: "images/🇧🇩Kabbo🇧🇩_x_com_@Kabbomm3k"
-    },
-    "0258": {
-        folder: "images/queen_lemonade_yeetalk"
-    }, 
+    },    
     "2222": {
         folder: "images/MD_Islam_Imo"
     }     
